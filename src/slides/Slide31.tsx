@@ -1,4 +1,5 @@
 import { SlideLayout } from "@/components/SlideLayout";
+import alaorEscritorio from "@/assets/alaor-escritorio.jpg";
 
 export function Slide31() {
   return (
@@ -20,6 +21,28 @@ export function Slide31() {
         }}
       >
         31
+      </div>
+
+      {/* Photo — left side, fades into the background towards the text */}
+      <div className="absolute inset-y-0 left-0 overflow-hidden animate-fade-in" style={{ width: "40%" }}>
+        <img
+          src={alaorEscritorio}
+          alt="Alaor Pedro de Oliveira"
+          className="w-full h-full object-cover"
+          style={{ filter: "grayscale(1) contrast(1.15) brightness(0.92)", objectPosition: "30% center" }}
+          draggable={false}
+        />
+        <div
+          className="absolute inset-0 mix-blend-multiply"
+          style={{ background: "var(--onmid-lime)", opacity: 0.5 }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, oklch(0.13 0.005 240 / 0) 55%, oklch(0.13 0.005 240 / 0.85) 88%, oklch(0.13 0.005 240) 100%)",
+          }}
+        />
       </div>
 
       <div className="absolute left-[42%] top-1/2 -translate-y-1/2 max-w-[1000px]">
