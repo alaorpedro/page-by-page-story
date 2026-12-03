@@ -1,6 +1,11 @@
 import { SlideLayout } from "@/components/SlideLayout";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import familiaPhoto from "@/assets/familia.jpg";
+import familia1 from "@/assets/familia-1.jpg";
+import familia2 from "@/assets/familia-2.jpg";
+import familia3 from "@/assets/familia-3.jpg";
+
+const FAMILY_PHOTOS = [familia1, familia2, familia3];
+const PHOTO_SWAP_MS = 4000;
 
 const FONT_CYCLE = [
   { family: "'Sora', sans-serif", weight: 900, style: "normal", letter: "-0.05em" },
@@ -23,6 +28,15 @@ export function Slide03() {
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const [photoIdx, setPhotoIdx] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(
+      () => setPhotoIdx((i) => (i + 1) % FAMILY_PHOTOS.length),
+      PHOTO_SWAP_MS,
+    );
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const CYCLE = 1000;
@@ -63,13 +77,22 @@ export function Slide03() {
     <SlideLayout variant="content" tone="light">
       {/* Full-bleed background photo */}
       <div className="absolute inset-0 animate-fade-in overflow-hidden">
-        <img
-          src={familiaPhoto}
-          alt="Família do Alaor"
-          className="w-full h-full object-cover"
-          style={{ filter: "grayscale(1) contrast(1.18) brightness(0.9)", objectPosition: "center 30%" }}
-          draggable={false}
-        />
+        {FAMILY_PHOTOS.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={i === photoIdx ? "Família do Alaor" : ""}
+            aria-hidden={i !== photoIdx}
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{
+              filter: "grayscale(1) contrast(1.18) brightness(0.9)",
+              objectPosition: "center 30%",
+              opacity: i === photoIdx ? 1 : 0,
+              transition: "opacity 1.2s ease-in-out",
+            }}
+            draggable={false}
+          />
+        ))}
         {/* Lime duotone wash */}
         <div
           className="absolute inset-0 mix-blend-multiply"
