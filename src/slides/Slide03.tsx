@@ -3,8 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import familia1 from "@/assets/familia-1.jpg";
 import familia2 from "@/assets/familia-2.jpg";
 import familia3 from "@/assets/familia-3.jpg";
+import familia4 from "@/assets/familia-4.jpg";
+import familia5 from "@/assets/familia-5.jpg";
 
-const FAMILY_PHOTOS = [familia1, familia2, familia3];
+const FAMILY_PHOTOS = [familia1, familia2, familia3, familia4, familia5];
 const PHOTO_SWAP_MS = 4000;
 
 const FONT_CYCLE = [
