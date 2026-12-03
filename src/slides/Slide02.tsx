@@ -1,7 +1,18 @@
 import { SlideLayout } from "@/components/SlideLayout";
+import { useEffect, useState } from "react";
 import alaorPhoto from "@/assets/alaor.jpg";
+import alaorOnmidPhoto from "@/assets/alaor-onmid.jpg";
+
+const PHOTO_FILTER = "grayscale(1) contrast(1.15) brightness(0.92)";
+const SWAP_MS = 4000;
 
 export function Slide02() {
+  const [photo, setPhoto] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setPhoto((p) => (p + 1) % 2), SWAP_MS);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <SlideLayout variant="content" tone="light">
       {/* Full-bleed background photo */}
@@ -9,10 +20,36 @@ export function Slide02() {
         <img
           src={alaorPhoto}
           alt="Alaor Pedro de Oliveira"
-          className="w-full h-full object-cover"
-          style={{ filter: "grayscale(1) contrast(1.15) brightness(0.92)", objectPosition: "left center" }}
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{
+            filter: PHOTO_FILTER,
+            objectPosition: "left center",
+            opacity: photo === 0 ? 1 : 0,
+            transition: "opacity 1.2s ease-in-out",
+          }}
           draggable={false}
         />
+        {/* Second photo: portrait, scaled so the head matches the first photo's size and position */}
+        <div
+          className="absolute inset-0 overflow-hidden"
+          style={{ opacity: photo === 1 ? 1 : 0, transition: "opacity 1.2s ease-in-out" }}
+          aria-hidden={photo !== 1}
+        >
+          <img
+            src={alaorOnmidPhoto}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ filter: `${PHOTO_FILTER} blur(40px)`, transform: "scale(1.1)" }}
+            draggable={false}
+          />
+          <img
+            src={alaorOnmidPhoto}
+            alt="Alaor Pedro de Oliveira"
+            className="absolute"
+            style={{ left: -60, top: 0, width: 970, height: "auto", maxWidth: "none", filter: PHOTO_FILTER }}
+            draggable={false}
+          />
+        </div>
         {/* Lime duotone wash */}
         <div
           className="absolute inset-0 mix-blend-multiply"
