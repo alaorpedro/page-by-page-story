@@ -46,7 +46,7 @@ export function Slide31() {
           className="mt-14 animate-fade-in-up flex items-center gap-6"
           style={{ animationDelay: "0.4s" }}
         >
-          <div className="w-1 h-20" style={{ background: "var(--onmid-lime)" }} />
+          <div className="w-1 self-stretch" style={{ background: "var(--onmid-lime)" }} />
           <div>
             <p
               className="font-black text-foreground"
@@ -59,6 +59,17 @@ export function Slide31() {
               style={{ fontSize: 22, letterSpacing: "0.02em" }}
             >
               Diretor de Planejamento · Onmid
+            </p>
+            <p
+              className="font-black mt-2"
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: 24,
+                letterSpacing: "-0.02em",
+                color: "var(--onmid-lime)",
+              }}
+            >
+              @alaorpedro10
             </p>
           </div>
         </div>
