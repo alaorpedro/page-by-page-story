@@ -1,5 +1,6 @@
 import { SlideLayout } from "@/components/SlideLayout";
 import { SlideHeader } from "@/components/SlideHeader";
+import juliusPhoto from "@/assets/julius.webp";
 
 export function Slide15() {
   return (
@@ -31,21 +32,13 @@ export function Slide15() {
               boxShadow: "0 0 24px oklch(0.84 0.18 130 / 0.6)",
             }}
           />
-          <div className="absolute inset-0 flex items-center justify-center text-center px-6">
-            <span
-              className="uppercase font-bold"
-              style={{
-                fontSize: 20,
-                letterSpacing: "0.3em",
-                color: "oklch(1 0 0 / 0.4)",
-                lineHeight: 1.6,
-              }}
-            >
-              Foto: Julius
-              <br />
-              (personagem)
-            </span>
-          </div>
+          <img
+            src={juliusPhoto}
+            alt="Julius"
+            className="absolute inset-0 w-full h-full object-contain"
+            style={{ objectPosition: "center bottom", borderRadius: 20 }}
+            draggable={false}
+          />
         </div>
 
         {/* Balão de fala */}
