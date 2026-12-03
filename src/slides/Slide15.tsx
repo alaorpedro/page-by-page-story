@@ -12,8 +12,8 @@ export function Slide15() {
         <div
           className="relative shrink-0 animate-slide-in-left"
           style={{
-            width: 380,
-            height: 600,
+            width: 470,
+            height: 690,
             borderRadius: 20,
             background: "linear-gradient(180deg, oklch(0.35 0.02 240), oklch(0.18 0.005 240))",
             border: "1px solid oklch(1 0 0 / 0.08)",
@@ -35,8 +35,17 @@ export function Slide15() {
           <img
             src={juliusPhoto}
             alt="Julius"
-            className="absolute inset-0 w-full h-full object-contain"
-            style={{ objectPosition: "center bottom", borderRadius: 20 }}
+            className="absolute"
+            style={{
+              left: "50%",
+              bottom: 0,
+              height: "112%",
+              width: "auto",
+              maxWidth: "none",
+              transform: "translateX(-50%)",
+              borderBottomLeftRadius: 20,
+              borderBottomRightRadius: 20,
+            }}
             draggable={false}
           />
         </div>
