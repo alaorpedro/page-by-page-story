@@ -107,8 +107,8 @@ const TODAY_AGENDA = [
   },
   {
     time: "Em foco",
-    title: "Marketing Político 2026",
-    detail: "Consolidar apresentação e inteligência eleitoral.",
+    title: "Treinamento da Equipe Romanza",
+    detail: "Ajustar os módulos conforme o regimento e o retorno da equipe.",
   },
   {
     time: "Depois",
@@ -140,22 +140,6 @@ const TRAININGS: Training[] = [
     title: "Tráfego Pago de Alta Performance",
     description: "Metodologia Exclusiva Onmid de acompanhamento de tráfego pago.",
     meta: "3 slides · introdutório",
-  },
-  {
-    to: "/marketing-politico",
-    eyebrow: "Campanha · Eleições 2026",
-    title: "Marketing Político 2026",
-    description:
-      "Campanha eleitoral com método, produção diária, tráfego pago e mensuração para perseguir meta de votos.",
-    meta: "13 slides · proposta",
-  },
-  {
-    to: "/marketing-politico-andrea",
-    eyebrow: "Campanha · Primeira Candidatura",
-    title: "Andrea Zancko 2026",
-    description:
-      "Plano fictício de primeira candidatura para construir reconhecimento, comunidade, base e intenção de voto.",
-    meta: "14 slides · proposta",
   },
   {
     to: "/romanza",
@@ -664,7 +648,7 @@ function MenuSlide() {
           </span>
         </div>
 
-        <div className="grid grid-cols-6" style={{ marginTop: 20, gap: 14 }}>
+        <div className="grid grid-cols-4" style={{ marginTop: 20, gap: 14 }}>
           {TRAININGS.map((t) => (
             <button
               key={t.to}
