@@ -29,7 +29,12 @@ export function Slide31() {
           src={alaorEscritorio}
           alt="Alaor Pedro de Oliveira"
           className="w-full h-full object-cover"
-          style={{ filter: "grayscale(1) contrast(1.15) brightness(0.92)", objectPosition: "30% center" }}
+          style={{
+            filter: "grayscale(1) contrast(1.15) brightness(0.92)",
+            objectPosition: "30% center",
+            transform: "scale(1.7)",
+            transformOrigin: "30% 34%",
+          }}
           draggable={false}
         />
         <div
